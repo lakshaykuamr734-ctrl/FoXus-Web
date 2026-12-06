@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Clock3, Download, ExternalLink, Info } from 'lucide-react';
+import { BRAND } from '../config/foxusContent';
 import {
   APK_DOWNLOAD_URL,
   RELEASE_METADATA,
@@ -41,10 +42,18 @@ export const DownloadSection: React.FC = () => {
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="glass-panel rounded-3xl p-7 sm:p-11 lg:p-12 relative overflow-hidden">
-          {/* Subtle Top Ambient Emerald Highlight */}
+          {/* Subtle Top Ambient Emerald Highlight & Extracted Infinity-Leaf Overlay */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(141,235,117,0.12)_0%,transparent_70%)] blur-2xl"
+          />
+          <img
+            src={BRAND.iconPath}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden md:block absolute -bottom-12 -left-10 w-80 h-80 object-contain opacity-[0.09] mix-blend-screen [mask-image:radial-gradient(closest-side,black_45%,transparent_100%)]"
+            loading="lazy"
+            referrerPolicy="no-referrer"
           />
 
           <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

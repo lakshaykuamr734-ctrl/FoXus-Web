@@ -31,9 +31,9 @@ export const Navbar: React.FC = () => {
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75] rounded-lg"
         >
           <img
-            src={BRAND.iconPath}
-            alt="FoXus infinity-leaf icon"
-            className="h-9 w-9 rounded-xl object-cover border border-[#8DEB75]/25"
+            src={BRAND.logoPath}
+            alt="FoXus logo"
+            className="h-8 w-8 rounded-lg object-cover border border-[#8DEB75]/25"
             referrerPolicy="no-referrer"
           />
           <span className="font-display text-lg font-bold tracking-tight text-[#F5F7F4]">

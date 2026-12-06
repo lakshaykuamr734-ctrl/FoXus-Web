@@ -13,8 +13,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegalModal }) => {
           {/* Brand Lockup */}
           <div className="flex items-center gap-3.5">
             <img
-              src={BRAND.iconPath}
-              alt="FoXus infinity-leaf icon"
+              src={BRAND.logoPath}
+              alt="FoXus logo"
               className="w-10 h-10 rounded-xl object-cover border border-[#8DEB75]/25"
               loading="lazy"
               referrerPolicy="no-referrer"

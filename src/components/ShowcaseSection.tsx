@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { SHOWCASE_SCREENS } from '../config/foxusContent';
+import { BRAND, SHOWCASE_SCREENS } from '../config/foxusContent';
 import { AndroidPhoneFrame } from './AndroidPhoneFrame';
 
 export const ShowcaseSection: React.FC = () => {
@@ -125,10 +125,18 @@ export const ShowcaseSection: React.FC = () => {
             </button>
 
             {/* Primary Active Phone Frame */}
-            <div className="relative shrink-0">
+            <div className="relative shrink-0 flex items-center justify-center">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(141,235,117,0.16)_0%,transparent_70%)] blur-xl"
+              />
+              <img
+                src={BRAND.iconPath}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute w-[360px] sm:w-[430px] h-[360px] sm:h-[430px] max-w-none object-contain opacity-[0.14] mix-blend-screen [mask-image:radial-gradient(closest-side,black_50%,transparent_100%)]"
+                loading="lazy"
+                referrerPolicy="no-referrer"
               />
               <AndroidPhoneFrame screen={activeScreen} className="relative z-10" />
             </div>

@@ -17,15 +17,13 @@ export const BrandStorySection: React.FC = () => {
                 aria-hidden="true"
                 className="absolute inset-9 rounded-full border border-[#A6FF62]/12"
               />
-              <div className="relative flex flex-col items-center gap-2 text-center px-4">
-                <img
-                  src={BRAND.iconPath}
-                  alt="FoXus infinity-leaf symbol"
-                  className="w-28 h-28 rounded-3xl object-contain"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+              <img
+                src={BRAND.iconPath}
+                alt="FoXus infinity-leaf emblem"
+                className="pointer-events-none select-none relative w-52 h-52 sm:w-56 sm:h-56 object-contain opacity-80 mix-blend-screen [mask-image:radial-gradient(closest-side,black_65%,transparent_100%)]"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
             </div>
           </div>
 
