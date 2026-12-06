@@ -10,6 +10,7 @@ export const BRAND = {
 export type ScreenId =
   | 'home'
   | 'focus-session'
+  | 'group-study'
   | 'my-forest'
   | 'study-planner'
   | 'ekuu-coach'
@@ -17,6 +18,7 @@ export type ScreenId =
   | 'insights'
   | 'history'
   | 'profile'
+  | 'profile-avatar'
   | 'preferences';
 
 export interface ShowcaseScreen {
@@ -43,6 +45,14 @@ export const SHOWCASE_SCREENS: ShowcaseScreen[] = [
     description:
       'Choose Placement Focus (physical phone stillness via motion sensors and camera) or Standard, Pomodoro, and Custom timers from 15m to 60m+.',
     screenshotUrl: '/assets/aistudio/Screenshot_20261206-114620_FoXus_deed93ee.jpg',
+  },
+  {
+    id: 'group-study',
+    title: 'Group Study Room',
+    shortLabel: 'Group Room',
+    description:
+      'Host or join a study squad with a 6-character invite code—one live synchronized timer (15m to 90m) runs across multiple phones.',
+    screenshotUrl: '/assets/aistudio/WhatsApp_Image_2026-12-06_at_9.47.46_PM_42b107b6.jpeg',
   },
   {
     id: 'my-forest',
@@ -94,11 +104,19 @@ export const SHOWCASE_SCREENS: ShowcaseScreen[] = [
   },
   {
     id: 'profile',
-    title: 'Profile & Achievements',
+    title: 'Profile & Cloud Sync',
     shortLabel: 'Profile',
     description:
-      'Track your Seedling Keeper level, XP progress, 12 unlockable tree species, 22 achievements, and 5 sanctuary badges.',
-    screenshotUrl: '/assets/aistudio/Screenshot_20261206-114856_FoXus_c54b4dd8.jpg',
+      'Google-verified account with cloud sync, Seedling Keeper XP leveling, 12 tree species, 22 achievements, and 5 sanctuary badges.',
+    screenshotUrl: '/assets/aistudio/WhatsApp_Image_2026-12-06_at_9.47.47_PM_de7412ee.jpeg',
+  },
+  {
+    id: 'profile-avatar',
+    title: 'Edit Profile & Avatars',
+    shortLabel: 'Avatars',
+    description:
+      'Customize your display name, study tagline, cartoon avatars, ring backdrops, Google photo, or unlockable tree emblems.',
+    screenshotUrl: '/assets/aistudio/WhatsApp_Image_2026-12-06_at_9.47.47_PM__1__9a8d84a5.jpeg',
   },
   {
     id: 'preferences',
@@ -126,17 +144,23 @@ export const APP_FEATURES: FeatureItem[] = [
     emphasis: 'wide',
   },
   {
+    id: 'my-forest',
+    title: 'My Forest & 12 Tree Species',
+    description:
+      'Grow trees across 5 botanical stages from Seed to maturity across 12 unlockable species and 8 Focus Journey milestones.',
+    emphasis: 'wide',
+  },
+  {
     id: 'pomodoro-timers',
     title: 'Standard, Pomodoro & Custom',
     description:
       'Switch between Standard, Pomodoro, and Custom modes with 15m, 25m, 45m, 60m, or custom study durations.',
   },
   {
-    id: 'my-forest',
-    title: 'My Forest & 12 Tree Species',
+    id: 'group-study',
+    title: 'Group Study Rooms',
     description:
-      'Grow trees across 5 botanical stages from Seed to maturity across 12 unlockable species and 8 Focus Journey milestones.',
-    emphasis: 'wide',
+      'Host or join a shared room with a 6-character invite code—one live synchronized timer (15m–90m) runs across multiple phones.',
   },
   {
     id: 'ekuu-coach',
@@ -152,21 +176,15 @@ export const APP_FEATURES: FeatureItem[] = [
   },
   {
     id: 'statistics-insights',
-    title: 'Statistics & Insights',
+    title: 'Statistics, Insights & History',
     description:
-      'Monitor 7-day focus activity, completion rates, peak focus windows, and Placement vs. Standard distribution.',
-  },
-  {
-    id: 'session-history',
-    title: 'History & 22 Achievements',
-    description:
-      'Inspect completed and interrupted session logs alongside XP leveling, 22 achievements, and 5 sanctuary badges.',
+      'Monitor 7-day activity, Placement vs. Standard patterns, peak focus windows, and completed or interrupted session logs.',
   },
   {
     id: 'distraction-controls',
-    title: 'Priority DND & Controls',
+    title: 'Cloud Sync, Avatars & DND',
     description:
-      'Android Priority Do Not Disturb silence, live timer notifications, adjustable movement sensitivity, and auto-resume.',
+      'Google account cloud sync, custom avatars & tree emblems, 22 achievements, and Android Priority Do Not Disturb controls.',
   },
 ];
 
@@ -181,7 +199,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     stepNumber: '01',
     title: 'Set Your Goal',
     description:
-      'Add tasks in your Study Planner, pick Standard, Pomodoro, or Custom duration, and choose Placement or Standard mode.',
+      'Add tasks in your Study Planner, pick Standard, Pomodoro, or Custom duration, and choose Placement, Solo, or Group Study Room mode.',
   },
   {
     stepNumber: '02',
@@ -193,7 +211,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     stepNumber: '03',
     title: 'Grow With Progress',
     description:
-      'Earn XP, advance your tree through 5 growth stages in My Forest, unlock new species, and review your study statistics.',
+      'Earn XP, advance your tree through 5 growth stages in My Forest, unlock new species, and sync your progress to the cloud.',
   },
 ];
 
@@ -208,7 +226,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'what-is-foxus',
     question: 'What is FoXus?',
     answer:
-      'FoXus is an Android study-focus and productivity application featuring Placement Focus phone stillness tracking, Pomodoro and custom timers, a growing virtual forest with 12 tree species, a full Study Planner, Statistics, and Ekuu—an AI Study Coach grounded in your stats.',
+      'FoXus is an Android study-focus and productivity application featuring Placement Focus phone stillness tracking, Pomodoro and Group Study Rooms, a growing virtual forest with 12 tree species, a full Study Planner, Statistics, cloud-synced profiles, and Ekuu—an AI Study Coach grounded in your stats.',
   },
   {
     id: 'how-to-download',

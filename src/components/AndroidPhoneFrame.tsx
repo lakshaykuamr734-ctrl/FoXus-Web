@@ -426,7 +426,7 @@ export const AndroidPhoneFrame: React.FC<AndroidPhoneFrameProps> = ({
           <img
             src={screen.screenshotUrl}
             alt={`FoXus ${screen.title} Android app screenshot`}
-            className="w-full h-full object-cover object-top block"
+            className="w-full h-full object-contain object-center bg-[#07100C] block"
             loading={priorityImage ? 'eager' : 'lazy'}
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}

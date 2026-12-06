@@ -2,23 +2,23 @@ import React from 'react';
 import {
   BarChart3,
   CalendarCheck2,
-  History,
   ShieldCheck,
   Smartphone,
   Sparkles,
   Timer,
   TreePine,
+  Users,
 } from 'lucide-react';
 import { APP_FEATURES } from '../config/foxusContent';
 
 const FEATURE_ICONS: Record<string, React.ReactNode> = {
   'placement-focus': <Smartphone className="w-5 h-5 text-[#8DEB75]" />,
-  'pomodoro-timers': <Timer className="w-5 h-5 text-[#8DEB75]" />,
   'my-forest': <TreePine className="w-5 h-5 text-[#8DEB75]" />,
+  'pomodoro-timers': <Timer className="w-5 h-5 text-[#8DEB75]" />,
+  'group-study': <Users className="w-5 h-5 text-[#8DEB75]" />,
   'ekuu-coach': <Sparkles className="w-5 h-5 text-[#8DEB75]" />,
   'study-planner': <CalendarCheck2 className="w-5 h-5 text-[#8DEB75]" />,
   'statistics-insights': <BarChart3 className="w-5 h-5 text-[#8DEB75]" />,
-  'session-history': <History className="w-5 h-5 text-[#8DEB75]" />,
   'distraction-controls': <ShieldCheck className="w-5 h-5 text-[#8DEB75]" />,
 };
 
