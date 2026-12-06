@@ -214,7 +214,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'how-to-download',
     question: 'How do I download FoXus?',
     answer:
-      'Click the Download FoXus APK button in the Download section of this official website to download FoXus-Latest-Debug.apk directly from the official release host.',
+      'Click the Download FoXus APK button in the Download section of this official website to download FoXus-Latest-Release.apk directly from the official release host.',
   },
   {
     id: 'how-to-install',

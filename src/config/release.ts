@@ -14,7 +14,7 @@
  */
 
 export const APK_DOWNLOAD_URL =
-  'https://github.com/lakshaykuamr734-ctrl/FoXus-app/releases/download/v1.0.1onpublish/FoXus-Latest-Debug.apk';
+  'https://github.com/lakshaykuamr734-ctrl/FoXus-app/releases/download/v1.0.1onpublish/FoXus-Latest-Release.apk';
 
 export interface ReleaseMetadata {
   appVersion: string | null;
@@ -26,9 +26,9 @@ export interface ReleaseMetadata {
 }
 
 export const RELEASE_METADATA: ReleaseMetadata = {
-  appVersion: '1.0.1',
-  apkFileName: 'FoXus-Latest-Debug.apk',
-  fileSize: '30.1 MB',
+  appVersion: '1.0.7',
+  apkFileName: 'FoXus-Latest-Release.apk',
+  fileSize: '21.7 MB',
   releaseDate: 'December 6, 2026',
   minAndroidVersion: 'Android 7.0+ (API 24)',
   hostingLabel: 'GitHub Releases',
