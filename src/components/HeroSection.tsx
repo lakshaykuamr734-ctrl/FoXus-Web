@@ -1,0 +1,130 @@
+import React, { useState } from 'react';
+import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import { SHOWCASE_SCREENS } from '../config/foxusContent';
+import { RELEASE_METADATA } from '../config/release';
+import { AndroidPhoneFrame } from './AndroidPhoneFrame';
+
+export const HeroSection: React.FC = () => {
+  const [heroScreenIndex, setHeroScreenIndex] = useState<number>(0);
+  const heroTabs = SHOWCASE_SCREENS.slice(0, 3);
+  const activeHeroScreen = heroTabs[heroScreenIndex] ?? SHOWCASE_SCREENS[0];
+
+  return (
+    <section
+      id="home"
+      className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28"
+    >
+      {/* Subtle Top Atmospheric Gradient */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_75%_55%_at_68%_18%,rgba(141,235,117,0.12),rgba(6,45,25,0.22)_45%,transparent_75%)]"
+      />
+
+      <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column — Editorial Value Proposition */}
+          <div className="lg:col-span-7 space-y-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8DEB75]">
+              YOUR FOCUS. YOUR FUTURE.
+            </p>
+
+            <h1 className="font-display text-[clamp(2.35rem,4.5vw,3.9rem)] font-extrabold leading-[1.06] tracking-tight text-[#F5F7F4]">
+              Take Control of Your Focus.
+            </h1>
+
+            <p className="font-display text-lg sm:text-xl font-semibold text-[#D7E2DA] leading-snug max-w-xl">
+              Build better study habits. Stay consistent. Grow every day.
+            </p>
+
+            <p className="text-base text-[#A5AEA8] leading-relaxed max-w-[56ch]">
+              FoXus helps you focus on what matters, reduce digital distractions and turn
+              productive study sessions into lasting progress.
+            </p>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#download"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#8DEB75] px-6 py-3.5 text-sm font-semibold text-[#07100C] hover:bg-[#A6FF62] transition-colors min-h-[46px] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6FF62] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07100C]"
+              >
+                <span>Download FoXus</span>
+                <ArrowDownRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href="#features"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0B1510]/80 px-6 py-3.5 text-sm font-medium text-[#F5F7F4] hover:border-[#8DEB75]/45 hover:bg-[#0D1E15] transition-colors min-h-[46px] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75]"
+              >
+                <span>Explore Features</span>
+                <ArrowRight className="w-4 h-4 text-[#8DEB75]" />
+              </a>
+            </div>
+
+            {/* Clean Unboxed Metadata */}
+            <div className="pt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#A5AEA8]">
+              <span>Android APK</span>
+              {RELEASE_METADATA.appVersion && (
+                <>
+                  <span aria-hidden="true" className="text-[#8DEB75]/60">·</span>
+                  <span className="tabular-nums">v{RELEASE_METADATA.appVersion}</span>
+                </>
+              )}
+              {RELEASE_METADATA.fileSize && (
+                <>
+                  <span aria-hidden="true" className="text-[#8DEB75]/60">·</span>
+                  <span className="tabular-nums">{RELEASE_METADATA.fileSize}</span>
+                </>
+              )}
+              <span aria-hidden="true" className="text-[#8DEB75]/60">·</span>
+              <span>Free to Download</span>
+            </div>
+          </div>
+
+          {/* Right Column — Flagship Android Phone Frame with Subtle Animated Emerald Glow */}
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <div className="relative flex flex-col items-center">
+              {/* Subtle Animated Ambient Emerald Lighting Behind Phone */}
+              <div
+                aria-hidden="true"
+                className="animate-emerald-breathe pointer-events-none absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(141,235,117,0.22)_0%,rgba(6,45,25,0.28)_48%,transparent_72%)] blur-2xl"
+              />
+
+              <AndroidPhoneFrame
+                screen={activeHeroScreen}
+                priorityImage
+                className="relative z-10"
+              />
+
+              {/* Subtle Segmented Screen Switcher below Hero Frame */}
+              <div
+                role="tablist"
+                aria-label="Hero preview screens"
+                className="relative z-10 mt-5 inline-flex items-center gap-1 rounded-xl border border-white/10 bg-[#0B1510]/90 p-1"
+              >
+                {heroTabs.map((tab, idx) => {
+                  const selected = idx === heroScreenIndex;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setHeroScreenIndex(idx)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[34px] ${
+                        selected
+                          ? 'bg-[#8DEB75] text-[#07100C] font-semibold'
+                          : 'text-[#A5AEA8] hover:text-[#F5F7F4]'
+                      }`}
+                    >
+                      {tab.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

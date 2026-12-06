@@ -1,0 +1,150 @@
+import React, { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { SHOWCASE_SCREENS } from '../config/foxusContent';
+import { AndroidPhoneFrame } from './AndroidPhoneFrame';
+
+export const ShowcaseSection: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const tabListRef = useRef<HTMLDivElement>(null);
+
+  const activeScreen = SHOWCASE_SCREENS[activeIndex];
+  const prevScreen =
+    SHOWCASE_SCREENS[(activeIndex - 1 + SHOWCASE_SCREENS.length) % SHOWCASE_SCREENS.length];
+  const nextScreen = SHOWCASE_SCREENS[(activeIndex + 1) % SHOWCASE_SCREENS.length];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + SHOWCASE_SCREENS.length) % SHOWCASE_SCREENS.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % SHOWCASE_SCREENS.length);
+  };
+
+  return (
+    <section
+      id="showcase"
+      className="relative py-20 sm:py-24 border-t border-white/6 bg-[#0B1510]/55"
+    >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8DEB75]">
+              Application Interface
+            </p>
+            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#F5F7F4]">
+              Meet Your New Focus Companion.
+            </h2>
+            <p className="text-sm sm:text-base text-[#A5AEA8] leading-relaxed">
+              Explore every screen inside FoXus. Dark emerald clarity, calm focus controls,
+              and a growing forest built around your daily study routine.
+            </p>
+          </div>
+
+          {/* Prev / Next Carousel Controls */}
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-xs text-[#A5AEA8] mr-2 tabular-nums">
+              {String(activeIndex + 1).padStart(2, '0')} /{' '}
+              {String(SHOWCASE_SCREENS.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous screen"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/12 bg-[#07100C] text-[#F5F7F4] hover:border-[#8DEB75]/45 hover:text-[#8DEB75] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75]"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next screen"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/12 bg-[#07100C] text-[#F5F7F4] hover:border-[#8DEB75]/45 hover:text-[#8DEB75] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75]"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Screen Selector Bar */}
+        <div
+          ref={tabListRef}
+          role="tablist"
+          aria-label="FoXus app screens"
+          className="mt-8 flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"
+        >
+          {SHOWCASE_SCREENS.map((screen, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={screen.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveIndex(index)}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors min-h-[40px] border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75] ${
+                  isActive
+                    ? 'bg-[#8DEB75] text-[#07100C] border-[#8DEB75] font-semibold'
+                    : 'bg-[#07100C]/80 text-[#A5AEA8] border-white/10 hover:text-[#F5F7F4] hover:border-white/20'
+                }`}
+              >
+                {screen.title}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Interactive Showcase Stage */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Active Screen Editorial Description */}
+          <div className="lg:col-span-4 order-2 lg:order-1 space-y-5">
+            <div className="glass-panel rounded-2xl p-6 sm:p-7 space-y-4">
+              <p className="text-xs font-medium text-[#8DEB75] tabular-nums">
+                Screen {String(activeIndex + 1).padStart(2, '0')} ·{' '}
+                {activeScreen.screenshotUrl ? 'App Screenshot' : 'Interactive UI Preview'}
+              </p>
+              <h3 className="font-display text-2xl font-bold text-[#F5F7F4]">
+                {activeScreen.title}
+              </h3>
+              <p className="text-sm sm:text-base text-[#A5AEA8] leading-relaxed">
+                {activeScreen.description}
+              </p>
+            </div>
+          </div>
+
+          {/* 3-Frame Horizontal Stage on Desktop, Single Centered Frame on Mobile */}
+          <div className="lg:col-span-8 order-1 lg:order-2 relative flex items-center justify-center gap-6 overflow-hidden py-2">
+            {/* Previous Peek Frame (Desktop) */}
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label={`View ${prevScreen.title}`}
+              className="hidden xl:block opacity-35 hover:opacity-55 scale-[0.82] transition-opacity duration-200 cursor-pointer shrink-0 focus-visible:outline-none"
+            >
+              <AndroidPhoneFrame screen={prevScreen} className="pointer-events-none" />
+            </button>
+
+            {/* Primary Active Phone Frame */}
+            <div className="relative shrink-0">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(141,235,117,0.16)_0%,transparent_70%)] blur-xl"
+              />
+              <AndroidPhoneFrame screen={activeScreen} className="relative z-10" />
+            </div>
+
+            {/* Next Peek Frame (Desktop) */}
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label={`View ${nextScreen.title}`}
+              className="hidden xl:block opacity-35 hover:opacity-55 scale-[0.82] transition-opacity duration-200 cursor-pointer shrink-0 focus-visible:outline-none"
+            >
+              <AndroidPhoneFrame screen={nextScreen} className="pointer-events-none" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
