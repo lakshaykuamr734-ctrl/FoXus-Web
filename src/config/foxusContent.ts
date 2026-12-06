@@ -1,6 +1,8 @@
 export const BRAND = {
   name: 'FoXus',
   tagline: 'Focus. Study. Grow.',
+  iconPath: '/assets/foxus-infinity-leaf.png',
+  transparentIconPath: '/assets/foxus-infinity-leaf-transparent.png',
   logoPath: '/assets/aistudio/6343e676-693a-4a28-9b90-917856012da7_7034462d.png',
   copyright: '© 2026 FoXus. All rights reserved.',
 } as const;

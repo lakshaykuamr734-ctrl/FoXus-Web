@@ -1,6 +1,5 @@
 import React from 'react';
 import { BRAND } from '../config/foxusContent';
-import { InfinityLeafMark } from './InfinityLeafMark';
 
 export const BrandStorySection: React.FC = () => {
   return (
@@ -18,15 +17,14 @@ export const BrandStorySection: React.FC = () => {
                 aria-hidden="true"
                 className="absolute inset-9 rounded-full border border-[#A6FF62]/12"
               />
-              <div className="relative flex flex-col items-center gap-3 text-center">
+              <div className="relative flex flex-col items-center gap-2 text-center px-4">
                 <img
-                  src={BRAND.logoPath}
-                  alt="FoXus infinity-leaf emblem"
-                  className="w-20 h-20 rounded-2xl object-cover border border-[#8DEB75]/30 shadow-lg"
+                  src={BRAND.iconPath}
+                  alt="FoXus infinity-leaf symbol"
+                  className="w-28 h-28 rounded-3xl object-contain"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-                <InfinityLeafMark className="w-14 h-8" />
               </div>
             </div>
           </div>
