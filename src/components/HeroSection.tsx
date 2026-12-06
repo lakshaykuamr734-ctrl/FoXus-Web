@@ -23,17 +23,8 @@ export const HeroSection: React.FC = () => {
       <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column — Editorial Value Proposition */}
-          <div className="relative lg:col-span-7 space-y-6">
-            {/* Extracted Infinity-Leaf Background Overlay to the right of the hero headline */}
-            <img
-              src={BRAND.iconPath}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none select-none hidden sm:block absolute -top-10 -right-4 lg:right-2 w-72 sm:w-80 lg:w-96 h-72 sm:h-80 lg:h-96 object-contain opacity-[0.16] mix-blend-screen [mask-image:radial-gradient(closest-side,black_50%,transparent_100%)]"
-              referrerPolicy="no-referrer"
-            />
-
-            <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-[#8DEB75]">
+          <div className="lg:col-span-7 space-y-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8DEB75]">
               YOUR FOCUS. YOUR FUTURE.
             </p>
 
