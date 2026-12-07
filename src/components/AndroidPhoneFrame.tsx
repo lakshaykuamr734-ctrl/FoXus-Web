@@ -414,6 +414,11 @@ export const AndroidPhoneFrame: React.FC<AndroidPhoneFrameProps> = ({
   priorityImage = false,
 }) => {
   const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [screen.screenshotUrl]);
+
   const showScreenshot = Boolean(screen.screenshotUrl) && !imgError;
 
   return (
@@ -424,10 +429,13 @@ export const AndroidPhoneFrame: React.FC<AndroidPhoneFrameProps> = ({
       <div className="relative aspect-[720/1560] w-full rounded-[29px] bg-[#07100C] overflow-hidden border border-white/8 flex flex-col">
         {showScreenshot ? (
           <img
+            key={screen.screenshotUrl ?? screen.id}
             src={screen.screenshotUrl}
             alt={`FoXus ${screen.title} Android app screenshot`}
-            className="w-full h-full object-contain object-center bg-[#07100C] block"
+            className="w-full h-full object-contain object-center bg-[#07100C] block select-none"
             loading={priorityImage ? 'eager' : 'lazy'}
+            decoding="async"
+            draggable={false}
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
           />

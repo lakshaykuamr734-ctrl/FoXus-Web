@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { BRAND, SHOWCASE_SCREENS } from '../config/foxusContent';
 import { RELEASE_METADATA } from '../config/release';
@@ -6,8 +6,26 @@ import { AndroidPhoneFrame } from './AndroidPhoneFrame';
 
 export const HeroSection: React.FC = () => {
   const [heroScreenIndex, setHeroScreenIndex] = useState<number>(0);
+  const touchStartX = useRef<number | null>(null);
   const heroTabs = SHOWCASE_SCREENS.slice(0, 3);
   const activeHeroScreen = heroTabs[heroScreenIndex] ?? SHOWCASE_SCREENS[0];
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 40) return;
+    if (delta < 0) {
+      setHeroScreenIndex((prev) => (prev + 1) % heroTabs.length);
+    } else {
+      setHeroScreenIndex((prev) => (prev - 1 + heroTabs.length) % heroTabs.length);
+    }
+  };
 
   return (
     <section
@@ -82,7 +100,11 @@ export const HeroSection: React.FC = () => {
 
           {/* Right Column — Flagship Android Phone Frame with Subtle Animated Emerald Glow */}
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="relative flex flex-col items-center">
+            <div
+              className="relative flex flex-col items-center touch-pan-y"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
               {/* Subtle Animated Ambient Emerald Lighting Behind Phone */}
               <div
                 aria-hidden="true"
@@ -98,6 +120,7 @@ export const HeroSection: React.FC = () => {
               />
 
               <AndroidPhoneFrame
+                key={activeHeroScreen.id}
                 screen={activeHeroScreen}
                 priorityImage
                 className="relative z-10"
@@ -107,7 +130,7 @@ export const HeroSection: React.FC = () => {
               <div
                 role="tablist"
                 aria-label="Hero preview screens"
-                className="relative z-10 mt-5 inline-flex items-center gap-1 rounded-xl border border-white/10 bg-[#0B1510]/90 p-1"
+                className="relative z-20 mt-5 inline-flex items-center gap-1 rounded-xl border border-white/10 bg-[#0B1510]/95 p-1"
               >
                 {heroTabs.map((tab, idx) => {
                   const selected = idx === heroScreenIndex;
@@ -118,7 +141,7 @@ export const HeroSection: React.FC = () => {
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setHeroScreenIndex(idx)}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[34px] ${
+                      className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-[36px] touch-manipulation cursor-pointer select-none ${
                         selected
                           ? 'bg-[#8DEB75] text-[#07100C] font-semibold'
                           : 'text-[#A5AEA8] hover:text-[#F5F7F4]'
