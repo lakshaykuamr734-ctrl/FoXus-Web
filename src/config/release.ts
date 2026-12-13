@@ -26,10 +26,10 @@ export interface ReleaseMetadata {
 }
 
 export const RELEASE_METADATA: ReleaseMetadata = {
-  appVersion: '1.0.7',
+  appVersion: '1.0.21',
   apkFileName: 'FoXus-Latest-Release.apk',
-  fileSize: '21.7 MB',
-  releaseDate: 'December 6, 2026',
+  fileSize: '23.1 MB',
+  releaseDate: 'December 13, 2026',
   minAndroidVersion: 'Android 7.0+ (API 24)',
   hostingLabel: 'GitHub Releases',
 };
