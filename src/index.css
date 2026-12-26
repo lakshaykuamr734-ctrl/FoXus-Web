@@ -24,6 +24,10 @@
 
   body {
     background-color: #07100C;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(141, 235, 117, 0.08), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 88% 48%, rgba(6, 45, 25, 0.35), transparent 70%),
+      radial-gradient(ellipse 55% 35% at 10% 80%, rgba(6, 45, 25, 0.25), transparent 70%);
     color: #F5F7F4;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -51,34 +55,142 @@
   }
 }
 
+/* Metallic Silver + White Headline Typography */
+.text-metallic-silver {
+  background: linear-gradient(
+    115deg,
+    #B8C2BD 0%,
+    #FFFFFF 26%,
+    #CFD7D3 48%,
+    #FFFFFF 68%,
+    #9FA9A3 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 1px 14px rgba(245, 247, 244, 0.08));
+}
+
+.text-metallic-silver-shimmer {
+  background: linear-gradient(
+    110deg,
+    #AEB8B3 0%,
+    #FFFFFF 22%,
+    #D6DFDA 42%,
+    #FFFFFF 56%,
+    #9DA7A2 78%,
+    #F5F7F4 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: metallicShimmer 9s linear infinite;
+  filter: drop-shadow(0 2px 18px rgba(245, 247, 244, 0.1));
+}
+
+/* Metallic Green + White Accent Typography */
+.text-metallic-green {
+  background: linear-gradient(
+    115deg,
+    #5AD162 0%,
+    #C7FFB2 28%,
+    #8DEB75 52%,
+    #F2FFF0 72%,
+    #6BD863 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(141, 235, 117, 0.18));
+}
+
+.text-metallic-green-shimmer {
+  background: linear-gradient(
+    110deg,
+    #5ED664 0%,
+    #EAFFE2 25%,
+    #8DEB75 48%,
+    #FFFFFF 62%,
+    #77E662 82%,
+    #A6FF62 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: metallicShimmer 7.5s linear infinite;
+  filter: drop-shadow(0 0 16px rgba(141, 235, 117, 0.22));
+}
+
+@keyframes metallicShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 240% 50%;
+  }
+}
+
+/* Subtle Primary Metallic Button Sheen */
+.btn-metallic-green {
+  background: linear-gradient(135deg, #A6FF62 0%, #8DEB75 48%, #63D95E 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    0 10px 28px -12px rgba(141, 235, 117, 0.5);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-metallic-green:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+    0 14px 34px -10px rgba(166, 255, 98, 0.62);
+}
+
+.btn-metallic-green:active {
+  transform: translateY(0px);
+}
+
 /* Dark Emerald Liquid Glass Surfaces */
 .glass-panel {
   background: linear-gradient(
     145deg,
-    rgba(13, 28, 20, 0.78) 0%,
-    rgba(8, 18, 13, 0.88) 100%
+    rgba(16, 33, 24, 0.78) 0%,
+    rgba(8, 18, 13, 0.9) 100%
   );
-  border: 1px solid rgba(245, 247, 244, 0.09);
+  border: 1px solid rgba(245, 247, 244, 0.1);
   box-shadow:
-    inset 0 1px 0 0 rgba(166, 255, 98, 0.09),
-    0 20px 44px -20px rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 0 rgba(141, 235, 117, 0.05),
+    0 22px 48px -22px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .glass-panel-hover {
   transition:
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-panel-hover:hover {
-  transform: translateY(-2px);
-  border-color: rgba(141, 235, 117, 0.28);
+  transform: translateY(-3px);
+  border-color: rgba(141, 235, 117, 0.34);
   box-shadow:
-    inset 0 1px 0 0 rgba(166, 255, 98, 0.16),
-    0 24px 48px -20px rgba(6, 45, 25, 0.65);
+    inset 0 1px 0 0 rgba(220, 255, 200, 0.22),
+    0 26px 54px -20px rgba(6, 45, 25, 0.72);
 }
 
 /* Ambient Hero Glow — lightweight CSS radial animation */
@@ -88,13 +200,41 @@
     transform: scale(1);
   }
   50% {
-    opacity: 0.8;
-    transform: scale(1.04);
+    opacity: 0.88;
+    transform: scale(1.06);
   }
 }
 
 .animate-emerald-breathe {
-  animation: emeraldBreathe 7s ease-in-out infinite;
+  animation: emeraldBreathe 6.5s ease-in-out infinite;
+}
+
+/* Subtle Preloader Orbit Ring */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 2.2s linear infinite;
+}
+
+/* Subtle floating motion for Brand Story circle */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5.5s ease-in-out infinite;
 }
 
 /* Subtle scrollbar for internal preview containers */

@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { BRAND, SHOWCASE_SCREENS } from '../config/foxusContent';
+import { useLanguage } from '../i18n/LanguageContext';
 import { AndroidPhoneFrame } from './AndroidPhoneFrame';
 
 export const ShowcaseSection: React.FC = () => {
+  const { t, languageMeta } = useLanguage();
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const tabListRef = useRef<HTMLDivElement>(null);
   const tabButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -13,6 +16,10 @@ export const ShowcaseSection: React.FC = () => {
   const prevScreen =
     SHOWCASE_SCREENS[(activeIndex - 1 + SHOWCASE_SCREENS.length) % SHOWCASE_SCREENS.length];
   const nextScreen = SHOWCASE_SCREENS[(activeIndex + 1) % SHOWCASE_SCREENS.length];
+
+  const activeText = t.showcase.screens[activeScreen.id] ?? activeScreen;
+  const prevText = t.showcase.screens[prevScreen.id] ?? prevScreen;
+  const nextText = t.showcase.screens[nextScreen.id] ?? nextScreen;
 
   // Preload all showcase screenshots after mount so mobile tab/swipe transitions paint instantaneously
   useEffect(() => {
@@ -28,7 +35,7 @@ export const ShowcaseSection: React.FC = () => {
   useEffect(() => {
     const container = tabListRef.current;
     const activeButton = tabButtonRefs.current[activeIndex];
-    if (!container || !activeButton) return;
+    if (!container || !activeButton || languageMeta.dir === 'rtl') return;
 
     const targetLeft =
       activeButton.offsetLeft - container.clientWidth / 2 + activeButton.clientWidth / 2;
@@ -36,7 +43,7 @@ export const ShowcaseSection: React.FC = () => {
       left: Math.max(0, targetLeft),
       behavior: 'smooth',
     });
-  }, [activeIndex]);
+  }, [activeIndex, languageMeta.dir]);
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + SHOWCASE_SCREENS.length) % SHOWCASE_SCREENS.length);
@@ -66,48 +73,53 @@ export const ShowcaseSection: React.FC = () => {
   return (
     <section
       id="showcase"
-      className="relative py-20 sm:py-24 border-t border-white/6 bg-[#0B1510]/55"
+      className="relative py-20 sm:py-24 border-t border-white/8 bg-[#0B1510]/55"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
           <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8DEB75]">
-              Application Interface
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-metallic-green">
+              {t.showcase.kicker}
             </p>
-            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#F5F7F4]">
-              Meet Your New Focus Companion.
+            <h2 className="font-display text-[clamp(1.75rem,3vw,2.55rem)] font-bold tracking-tight text-metallic-silver pb-0.5">
+              {t.showcase.title}
             </h2>
             <p className="text-sm sm:text-base text-[#A5AEA8] leading-relaxed">
-              Explore every screen inside FoXus. Dark emerald clarity, calm focus controls,
-              and a growing forest built around your daily study routine.
+              {t.showcase.description}
             </p>
           </div>
 
           {/* Prev / Next Carousel Controls */}
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-xs text-[#A5AEA8] mr-2 tabular-nums">
+            <span className="text-xs font-medium text-metallic-green me-2 tabular-nums">
               {String(activeIndex + 1).padStart(2, '0')} /{' '}
               {String(SHOWCASE_SCREENS.length).padStart(2, '0')}
             </span>
             <button
               type="button"
               onClick={handlePrev}
-              aria-label="Previous screen"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/12 bg-[#07100C] text-[#F5F7F4] hover:border-[#8DEB75]/45 hover:text-[#8DEB75] transition-colors touch-manipulation cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75]"
+              aria-label={t.showcase.prev}
+              className="glass-panel inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/12 text-[#F5F7F4] hover:border-[#8DEB75]/45 hover:text-[#8DEB75] transition-colors touch-manipulation cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75]"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-5 h-5 rtl:rotate-180" />
             </button>
             <button
               type="button"
               onClick={handleNext}
-              aria-label="Next screen"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/12 bg-[#07100C] text-[#F5F7F4] hover:border-[#8DEB75]/45 hover:text-[#8DEB75] transition-colors touch-manipulation cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75]"
+              aria-label={t.showcase.next}
+              className="glass-panel inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/12 text-[#F5F7F4] hover:border-[#8DEB75]/45 hover:text-[#8DEB75] transition-colors touch-manipulation cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75]"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-5 h-5 rtl:rotate-180" />
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Screen Selector Bar */}
         <div
@@ -118,6 +130,7 @@ export const ShowcaseSection: React.FC = () => {
         >
           {SHOWCASE_SCREENS.map((screen, index) => {
             const isActive = index === activeIndex;
+            const localizedTab = t.showcase.screens[screen.id] ?? screen;
             return (
               <button
                 key={screen.id}
@@ -128,13 +141,13 @@ export const ShowcaseSection: React.FC = () => {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveIndex(index)}
-                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors min-h-[44px] border touch-manipulation cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75] ${
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all min-h-[44px] border touch-manipulation cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DEB75] ${
                   isActive
-                    ? 'bg-[#8DEB75] text-[#07100C] border-[#8DEB75] font-semibold'
-                    : 'bg-[#07100C]/80 text-[#A5AEA8] border-white/10 hover:text-[#F5F7F4] hover:border-white/20'
+                    ? 'btn-metallic-green text-[#07100C] border-transparent font-semibold'
+                    : 'bg-[#07100C]/80 text-[#A5AEA8] border-white/10 hover:text-[#F5F7F4] hover:border-[#8DEB75]/30'
                 }`}
               >
-                {screen.title}
+                {localizedTab.title}
               </button>
             );
           })}
@@ -144,18 +157,27 @@ export const ShowcaseSection: React.FC = () => {
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Active Screen Editorial Description */}
           <div className="lg:col-span-4 order-2 lg:order-1 space-y-5">
-            <div className="glass-panel rounded-2xl p-6 sm:p-7 space-y-4">
-              <p className="text-xs font-medium text-[#8DEB75] tabular-nums">
-                Screen {String(activeIndex + 1).padStart(2, '0')} ·{' '}
-                {activeScreen.screenshotUrl ? 'App Screenshot' : 'Interactive UI Preview'}
-              </p>
-              <h3 className="font-display text-2xl font-bold text-[#F5F7F4]">
-                {activeScreen.title}
-              </h3>
-              <p className="text-sm sm:text-base text-[#A5AEA8] leading-relaxed">
-                {activeScreen.description}
-              </p>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeScreen.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="glass-panel rounded-2xl p-6 sm:p-7 space-y-4"
+              >
+                <p className="text-xs font-semibold text-metallic-green tabular-nums">
+                  {t.showcase.screenLabel} {String(activeIndex + 1).padStart(2, '0')} ·{' '}
+                  {activeScreen.screenshotUrl ? t.showcase.appScreenshot : t.showcase.uiPreview}
+                </p>
+                <h3 className="font-display text-2xl font-bold text-metallic-silver">
+                  {activeText.title}
+                </h3>
+                <p className="text-sm sm:text-base text-[#A5AEA8] leading-relaxed">
+                  {activeText.description}
+                </p>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* 3-Frame Horizontal Stage on Desktop, Swipeable Single Frame + Mobile Controls */}
@@ -169,8 +191,8 @@ export const ShowcaseSection: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label={`View ${prevScreen.title}`}
-                className="hidden xl:block opacity-35 hover:opacity-55 scale-[0.82] transition-opacity duration-200 cursor-pointer shrink-0 focus-visible:outline-none"
+                aria-label={`${t.showcase.prev}: ${prevText.title}`}
+                className="hidden xl:block opacity-35 hover:opacity-60 scale-[0.82] transition-all duration-200 cursor-pointer shrink-0 focus-visible:outline-none"
               >
                 <AndroidPhoneFrame
                   key={`prev-${prevScreen.id}`}
@@ -183,7 +205,7 @@ export const ShowcaseSection: React.FC = () => {
               <div className="relative shrink-0 flex items-center justify-center">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(141,235,117,0.16)_0%,transparent_70%)] blur-xl"
+                  className="animate-emerald-breathe pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(141,235,117,0.18)_0%,transparent_70%)] blur-xl"
                 />
                 <img
                   src={BRAND.iconPath}
@@ -193,20 +215,27 @@ export const ShowcaseSection: React.FC = () => {
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-                <AndroidPhoneFrame
-                  key={activeScreen.id}
-                  screen={activeScreen}
-                  priorityImage
-                  className="relative z-10"
-                />
+                <div className="relative z-10">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeScreen.id}
+                      initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96, y: -8 }}
+                      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <AndroidPhoneFrame screen={activeScreen} priorityImage />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
               </div>
 
               {/* Next Peek Frame (Desktop) */}
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label={`View ${nextScreen.title}`}
-                className="hidden xl:block opacity-35 hover:opacity-55 scale-[0.82] transition-opacity duration-200 cursor-pointer shrink-0 focus-visible:outline-none"
+                aria-label={`${t.showcase.next}: ${nextText.title}`}
+                className="hidden xl:block opacity-35 hover:opacity-60 scale-[0.82] transition-all duration-200 cursor-pointer shrink-0 focus-visible:outline-none"
               >
                 <AndroidPhoneFrame
                   key={`next-${nextScreen.id}`}
@@ -221,14 +250,14 @@ export const ShowcaseSection: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="Previous screen"
-                className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-xl border border-white/15 bg-[#07100C] text-xs font-medium text-[#F5F7F4] active:bg-[#0D2116] touch-manipulation cursor-pointer"
+                aria-label={t.showcase.prev}
+                className="glass-panel inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-xl border border-white/15 text-xs font-medium text-[#F5F7F4] active:bg-[#0D2116] touch-manipulation cursor-pointer"
               >
-                <ChevronLeft className="w-4 h-4 text-[#8DEB75]" />
-                <span>Prev</span>
+                <ChevronLeft className="w-4 h-4 text-[#8DEB75] rtl:rotate-180" />
+                <span>{t.showcase.prev}</span>
               </button>
 
-              <span className="text-xs font-medium text-[#D7E2DA] px-2 tabular-nums">
+              <span className="text-xs font-semibold text-metallic-green px-2 tabular-nums">
                 {String(activeIndex + 1).padStart(2, '0')} /{' '}
                 {String(SHOWCASE_SCREENS.length).padStart(2, '0')}
               </span>
@@ -236,11 +265,11 @@ export const ShowcaseSection: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label="Next screen"
-                className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-xl border border-white/15 bg-[#07100C] text-xs font-medium text-[#F5F7F4] active:bg-[#0D2116] touch-manipulation cursor-pointer"
+                aria-label={t.showcase.next}
+                className="glass-panel inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-xl border border-white/15 text-xs font-medium text-[#F5F7F4] active:bg-[#0D2116] touch-manipulation cursor-pointer"
               >
-                <span>Next</span>
-                <ChevronRight className="w-4 h-4 text-[#8DEB75]" />
+                <span>{t.showcase.next}</span>
+                <ChevronRight className="w-4 h-4 text-[#8DEB75] rtl:rotate-180" />
               </button>
             </div>
           </div>
