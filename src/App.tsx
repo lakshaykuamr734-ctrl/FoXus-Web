@@ -18,6 +18,7 @@ import { Preloader } from './components/Preloader';
 import { ShowcaseSection } from './components/ShowcaseSection';
 import { StudyOsHighlightsSection } from './components/StudyOsHighlightsSection';
 import { LegalModalType } from './config/foxusContent';
+import { ReleaseProvider } from './context/ReleaseContext';
 import { LanguageProvider } from './i18n/LanguageContext';
 
 function AppContent() {
@@ -66,7 +67,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
-        <AppContent />
+        <ReleaseProvider>
+          <AppContent />
+        </ReleaseProvider>
       </LanguageProvider>
     </MotionConfig>
   );

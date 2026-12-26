@@ -2,34 +2,30 @@ import React, { useState } from 'react';
 import { CheckCircle2, Clock3, Download, ExternalLink, Info } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BRAND } from '../config/foxusContent';
-import {
-  APK_DOWNLOAD_URL,
-  RELEASE_METADATA,
-  resolveApkDownloadUrl,
-} from '../config/release';
+import { useRelease } from '../context/ReleaseContext';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const DownloadSection: React.FC = () => {
   const { t } = useLanguage();
-  const resolvedUrl = resolveApkDownloadUrl(APK_DOWNLOAD_URL);
+  const { downloadUrl: resolvedUrl, metadata } = useRelease();
   const [downloadInitiated, setDownloadInitiated] = useState(false);
 
   const metadataRows = [
     {
       label: t.download.version,
-      value: RELEASE_METADATA.appVersion ? `v${RELEASE_METADATA.appVersion}` : t.download.pending,
+      value: metadata.appVersion ? `v${metadata.appVersion}` : t.download.pending,
     },
     {
       label: t.download.fileSize,
-      value: RELEASE_METADATA.fileSize ?? t.download.pending,
+      value: metadata.fileSize ?? t.download.pending,
     },
     {
       label: t.download.releaseDate,
-      value: RELEASE_METADATA.releaseDate ?? t.download.pending,
+      value: metadata.releaseDate ?? t.download.pending,
     },
     {
       label: t.download.minAndroid,
-      value: RELEASE_METADATA.minAndroidVersion ?? t.download.pending,
+      value: metadata.minAndroidVersion ?? t.download.pending,
     },
   ];
 
@@ -86,7 +82,7 @@ export const DownloadSection: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-3.5">
                     <a
                       href={resolvedUrl}
-                      download={RELEASE_METADATA.apkFileName ?? undefined}
+                      download={metadata.apkFileName ?? undefined}
                       onClick={handleDownloadClick}
                       className="inline-flex items-center justify-center gap-2.5 rounded-xl btn-metallic-green px-7 py-3.5 text-sm sm:text-base font-semibold text-[#07100C] min-h-[48px] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6FF62] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07100C]"
                     >
@@ -94,9 +90,9 @@ export const DownloadSection: React.FC = () => {
                       <span>{t.download.cta}</span>
                     </a>
 
-                    {RELEASE_METADATA.apkFileName && (
+                    {metadata.apkFileName && (
                       <span className="text-xs text-[#A5AEA8] tabular-nums break-all">
-                        {RELEASE_METADATA.apkFileName}
+                        {metadata.apkFileName}
                       </span>
                     )}
                   </div>
@@ -116,7 +112,7 @@ export const DownloadSection: React.FC = () => {
                         {t.download.fallbackPrefix}{' '}
                         <a
                           href={resolvedUrl}
-                          download={RELEASE_METADATA.apkFileName ?? undefined}
+                          download={metadata.apkFileName ?? undefined}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="underline text-[#8DEB75] hover:text-[#A6FF62] inline-flex items-center gap-1"

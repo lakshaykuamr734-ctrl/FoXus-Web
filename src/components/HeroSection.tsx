@@ -2,12 +2,13 @@ import React, { useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BRAND, HERO_SCREEN_IDS, SHOWCASE_SCREENS } from '../config/foxusContent';
-import { RELEASE_METADATA } from '../config/release';
+import { useRelease } from '../context/ReleaseContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { AndroidPhoneFrame } from './AndroidPhoneFrame';
 
 export const HeroSection: React.FC = () => {
   const { t } = useLanguage();
+  const { metadata } = useRelease();
   const [heroScreenIndex, setHeroScreenIndex] = useState<number>(0);
   const touchStartX = useRef<number | null>(null);
   const heroTabs = HERO_SCREEN_IDS.map(
@@ -115,18 +116,18 @@ export const HeroSection: React.FC = () => {
               className="pt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#A5AEA8]"
             >
               <span>{t.hero.androidApk}</span>
-              {RELEASE_METADATA.appVersion && (
+              {metadata.appVersion && (
                 <>
                   <span aria-hidden="true" className="text-[#8DEB75]/60">·</span>
                   <span className="tabular-nums text-metallic-green font-medium">
-                    v{RELEASE_METADATA.appVersion}
+                    v{metadata.appVersion}
                   </span>
                 </>
               )}
-              {RELEASE_METADATA.fileSize && (
+              {metadata.fileSize && (
                 <>
                   <span aria-hidden="true" className="text-[#8DEB75]/60">·</span>
-                  <span className="tabular-nums">{RELEASE_METADATA.fileSize}</span>
+                  <span className="tabular-nums">{metadata.fileSize}</span>
                 </>
               )}
               <span aria-hidden="true" className="text-[#8DEB75]/60">·</span>

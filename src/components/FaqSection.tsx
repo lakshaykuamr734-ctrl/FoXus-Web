@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FAQ_ITEMS } from '../config/foxusContent';
-import { RELEASE_METADATA } from '../config/release';
+import { useRelease } from '../context/ReleaseContext';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const FaqSection: React.FC = () => {
   const { t } = useLanguage();
+  const { metadata } = useRelease();
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
-  const apkFileName = RELEASE_METADATA.apkFileName ?? 'FoXus-v1.0.29-Release.apk';
+  const apkFileName = metadata.apkFileName ?? 'FoXus-v1.0.29-Release.apk';
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
